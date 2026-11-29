@@ -5,7 +5,7 @@
 .EXAMPLE
   .\release.ps1 1.1.0 "Added drag-to-reorder"
 
-  1. Sets the version in RiftSwitch.csproj
+  1. Sets the version in Cargo.toml
   2. Commits all changes and tags them v1.1.0
   3. Pushes to GitHub, where the "Release" workflow builds RiftSwitch.exe and publishes the release
 #>
@@ -21,17 +21,18 @@ if ($Version -notmatch '^\d+\.\d+\.\d+$') { throw "Version must look like 1.2.3"
 $tag = "v$Version"
 if (git tag --list $tag) { throw "$tag already exists. Pick a higher version." }
 
-$current = ([xml](Get-Content RiftSwitch.csproj)).Project.PropertyGroup.Version | Where-Object { $_ } | Select-Object -First 1
+$current = (Select-String -Path Cargo.toml -Pattern '^version\s*=\s*"([^"]+)"').Matches[0].Groups[1].Value
 if ([version]$Version -lt [version]$current -or ([version]$Version -eq [version]$current -and (git tag --list "v$current"))) {
     throw "New version $Version must be higher than $current."
 }
 
-# 1. Version number
-(Get-Content RiftSwitch.csproj -Raw) -replace '<Version>[^<]*</Version>', "<Version>$Version</Version>" |
-    Set-Content RiftSwitch.csproj -NoNewline
+# 1. Version number (Cargo.lock follows on the next build)
+(Get-Content Cargo.toml -Raw) -replace '(?m)^version = "[^"]*"', "version = `"$Version`"" | Set-Content Cargo.toml -NoNewline
 
-# 2. Make sure it still builds before publishing anything
-dotnet build -c Release -nologo -v q
+# 2. Make sure it still builds and passes before publishing anything
+cargo test --release
+if ($LASTEXITCODE -ne 0) { throw "Tests failed - nothing was published." }
+cargo build --release
 if ($LASTEXITCODE -ne 0) { throw "Build failed - nothing was published." }
 
 # 3. Commit, tag (the tag message becomes the release notes) and push

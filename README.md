@@ -15,7 +15,7 @@ Switch between your Riot accounts in one click. Windows only.
 
 ## Use
 
-1. Run `RiftSwitch.exe` (needs the [.NET 10 Desktop Runtime](https://dotnet.microsoft.com/download/dotnet/10.0)).
+1. Run `RiftSwitch.exe`. Nothing else to install (Windows 10 or 11).
 2. If you're already signed in with "Stay signed in", that account is saved straight away.
 3. **Add account** signs the Riot Client out. Sign in to your next account with **Stay signed in** ticked, and it's saved.
 4. Switch with a click, or with **Ctrl + Alt + A**.
@@ -52,4 +52,11 @@ This sets the version, commits, tags and pushes. GitHub Actions then builds `Rif
 
 ## Development
 
-`dotnet build`, then run the Debug build with `--selftest` and these test folders set: `RIFTSWITCH_RIOT_DIR` (a fake Riot Client folder), `RIFTSWITCH_RIOT_EXE` (a stand-in exe) and `RIFTSWITCH_DATA`. It runs the full capture, add and switch flow against those folders and writes `selftest.txt`. It refuses to run without them, so it never touches a real Riot Client.
+Rust, drawn with Direct2D (no web view, no .NET). Saved data is the same as the 1.x (C#) versions wrote.
+
+- `cargo test` runs the tests that need nothing else.
+- `cargo test switching_end_to_end -- --ignored` runs the full capture, add and switch flow against a fake
+  Riot Client in a temp folder. It needs a signed-in Windows session (DPAPI).
+- `RS_SNAP=<folder> cargo test snapshots -- --ignored` draws every screen into PNG files.
+- A test copy of the app: set `RIFTSWITCH_DATA` to a scratch folder. It then never touches the real Riot Client,
+  shortcut or Start menu. `RIFTSWITCH_RIOT_DIR` and `RIFTSWITCH_RIOT_EXE` point it at a fake client.

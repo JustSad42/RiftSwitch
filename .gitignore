@@ -1,7 +1,2 @@
-bin/
-obj/
-publish/
-publish-next/
-*.user
-.vs/
+target/
 graphify-out/
