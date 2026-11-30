@@ -24,8 +24,10 @@ Don't use **Sign out** in the Riot Client: it ends that session on Riot's side, 
 
 | | | |
 |---|---|---|
-| <img src="docs/screenshots/switching.png" width="280" alt="Switching to another account"> | <img src="docs/screenshots/edit.png" width="280" alt="Editing an account's nickname, color, note and tags"> | <img src="docs/screenshots/card-options.png" width="280" alt="Settings for what the account cards show"> |
-| Click an account: RiftSwitch closes the Riot Client, swaps the session and opens League. | Give each account a nickname, color, note and tags. | Choose what the cards show: recent games, decay, penalties, streaks, LP. |
+| <img src="docs/screenshots/switching.png" width="280" alt="Switching to another account"> | <img src="docs/screenshots/edit.png" width="280" alt="Editing an account's nickname, color, note and tags"> | <img src="docs/screenshots/card-options.png" width="280" alt="Settings: switching, the app and what the account cards show"> |
+| Click an account: RiftSwitch closes the Riot Client, swaps the session and opens League. | Give each account a nickname, color, note and tags. | Settings: switching, the app, and what the cards show (recent games, decay, penalties, streaks, LP). |
+
+<p align="center"><img src="docs/screenshots/quick-switcher.png" width="460" alt="Quick switcher: three accounts with number keys and ranks"><br><sub>The quick switcher (Ctrl + Alt + A): press 1-9, or choose with the arrows and press Enter.</sub></p>
 
 The accounts in these screenshots are made up.
 
